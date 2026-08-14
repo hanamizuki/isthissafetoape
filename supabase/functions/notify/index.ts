@@ -320,8 +320,12 @@ Deno.serve(async (req) => {
       for (const [, proto] of uniqueSlugs) {
         try {
           const completion = await openrouter.chat.completions.create({
-            model: "google/gemini-2.5-flash",
-            max_tokens: 256,
+            // Gemini 3.5 Flash Lite reasoning is mandatory, but OpenRouter's
+            // default effort for it is already "minimal" (right for this yes/no
+            // check), so no reasoning param is needed. Thinking tokens draw from
+            // max_tokens, so keep headroom above the ~60-token JSON answer.
+            model: "google/gemini-3.5-flash-lite",
+            max_tokens: 1024,
             messages: [
               {
                 role: "system",

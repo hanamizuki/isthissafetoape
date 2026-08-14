@@ -356,8 +356,10 @@ Your scoring must follow ONLY the framework above.`;
     // NOT cover OpenRouter account-level credit exhaustion.
     // `provider.require_parameters: true` prevents routing to providers that
     // silently drop unsupported params (e.g. response_format on some endpoints).
-    // max_tokens is bumped to 8192 because Gemini 2.5 Flash consumes thinking-tokens
-    // out of this budget and 4096 risks truncating the JSON output.
+    // max_tokens is bumped to 8192 because the Gemini fallback consumes
+    // thinking-tokens out of this budget and 4096 risks truncating the JSON output.
+    // (Gemini 3.5 Flash Lite's mandatory reasoning defaults to "minimal" effort on
+    // OpenRouter, so it thinks less than 2.5 Flash's dynamic budget did.)
     // `models` and `provider` are OpenRouter extensions to the OpenAI Chat
     // Completions schema — they pass through the SDK as extra body fields but
     // aren't in its types, so we cast via `unknown` to silence the excess-property
@@ -366,7 +368,7 @@ Your scoring must follow ONLY the framework above.`;
       model: "inclusionai/ring-2.6-1t:free",
       models: [
         "anthropic/claude-haiku-4.5",
-        "google/gemini-2.5-flash",
+        "google/gemini-3.5-flash-lite",
       ],
       provider: { require_parameters: true },
       max_tokens: 8192,
