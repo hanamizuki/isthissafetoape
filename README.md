@@ -31,7 +31,7 @@ Red flag rules automatically cap scores (e.g., no audit → max 60, anonymous te
 - **Frontend**: React 18 + TypeScript + Vite + Tailwind CSS
 - **UI Components**: shadcn/ui (Radix primitives)
 - **Backend**: Supabase Edge Functions (Deno)
-- **AI**: OpenRouter (primary: `inclusionai/ring-2.6-1t:free`, fallbacks: `anthropic/claude-haiku-4.5`, `google/gemini-2.5-flash`) via OpenAI-compatible SDK, with web research (Jina Reader + Brave Search)
+- **AI**: OpenRouter (primary: `inclusionai/ring-2.6-1t:free`, fallbacks: `anthropic/claude-haiku-4.5`, `google/gemini-3.5-flash-lite`) via OpenAI-compatible SDK, with web research (Jina Reader + Brave Search)
 - **Database**: Supabase (PostgreSQL)
 - **Deployment**: Vercel (frontend) + Supabase (backend)
 
